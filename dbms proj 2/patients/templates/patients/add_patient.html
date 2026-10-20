@@ -1,0 +1,25 @@
+{% extends "patients/base.html" %}
+{% block title %}Add patient · CardioCare{% endblock %}
+{% block content %}
+<div class="form-layout">
+    <aside class="info-card">
+        <div class="eyebrow" style="color:#b9eee2">New record</div>
+        <h1>Build a clearer picture of heart health.</h1>
+        <p>Enter the patient measurements below. The trained model will generate a prediction after the record is saved.</p>
+        <ul class="info-list">
+            <li>✓ Secure local record storage</li>
+            <li>✓ Consistent clinical inputs</li>
+            <li>✓ Instant model-assisted result</li>
+        </ul>
+    </aside>
+    <section class="panel form-panel">
+        <h2>Add patient record</h2>
+        <p class="form-intro">Complete all measurements for the most useful prediction.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="form-actions"><a class="button button-muted" href="{% url 'patient_list' %}">Cancel</a><button class="primary" type="submit">Save and predict</button></div>
+        </form>
+    </section>
+</div>
+{% endblock %}

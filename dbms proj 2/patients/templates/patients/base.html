@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}CardioCare{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'patients/css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="{% url 'home' %}">
+                <span class="brand-mark" aria-hidden="true">♥</span>
+                <span><strong>Cardio</strong>Care<small>Patient intelligence</small></span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="{% url 'home' %}">Home</a>
+                <a href="{% url 'patient_list' %}">Dashboard</a>
+                <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+                    <span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark mode</span>
+                </button>
+                <a class="nav-cta" href="{% url 'add_patient' %}">Add patient <span>+</span></a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell page-content">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="shell site-footer">CardioCare <span>·</span> Heart health monitoring made simple</footer>
+    <script>
+        (function () {
+            const root = document.documentElement;
+            const toggle = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('cardiocare-theme');
+            if (savedTheme === 'dark') {
+                root.dataset.theme = 'dark';
+            }
+            function updateToggle() {
+                const dark = root.dataset.theme === 'dark';
+                toggle.setAttribute('aria-pressed', String(dark));
+                toggle.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+                toggle.querySelector('.theme-icon').textContent = dark ? '☀' : '☾';
+                toggle.querySelector('.theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
+            }
+            updateToggle();
+            toggle.addEventListener('click', function () {
+                const dark = root.dataset.theme !== 'dark';
+                root.dataset.theme = dark ? 'dark' : 'light';
+                localStorage.setItem('cardiocare-theme', dark ? 'dark' : 'light');
+                updateToggle();
+            });
+        }());
+    </script>
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+            link.addEventListener('click', function (event) {
+                const target = document.querySelector(link.getAttribute('href'));
+                if (!target) return;
+                event.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+    </script>
+    <script>
+        document.querySelectorAll('.signal-card').forEach(function (card) {
+            function toggleCard() {
+                const wasSelected = card.classList.contains('is-selected');
+                document.querySelectorAll('.signal-card').forEach(function (other) {
+                    other.classList.remove('is-selected');
+                    other.setAttribute('aria-expanded', 'false');
+                });
+                if (!wasSelected) {
+                    card.classList.add('is-selected');
+                    card.setAttribute('aria-expanded', 'true');
+                }
+            }
+            card.addEventListener('click', toggleCard);
+            card.addEventListener('keydown', function (event) {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    toggleCard();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

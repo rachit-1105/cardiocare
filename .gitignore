@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.DS_Store
+
+dbms proj 2/db.sqlite3
+dbms proj 2/media/
+dbms proj 2/staticfiles/

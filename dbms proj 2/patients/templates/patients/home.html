@@ -1,0 +1,80 @@
+{% extends "patients/base.html" %}
+{% block title %}CardioCare · Heart health, made clearer{% endblock %}
+{% block content %}
+<section class="landing-hero">
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="landing-grid"></div>
+    <div class="landing-copy">
+        <div class="eyebrow landing-eyebrow">A calmer way to think about heart health</div>
+        <h1>Better conversations<br><em>start with better data.</em></h1>
+        <p class="landing-lede">CardioCare helps you organize patient measurements, understand the essentials, and keep every follow-up in view.</p>
+        <div class="landing-actions">
+            <a class="button landing-primary" href="{% url 'patient_list' %}">Open patient overview <span>→</span></a>
+            <a class="landing-secondary" href="#how-it-works">How it works <span>↓</span></a>
+        </div>
+        <div class="landing-note"><span class="pulse-dot"></span> Designed for thoughtful, model-assisted screening</div>
+    </div>
+    <div class="hero-orbit">
+        <div class="orbit-ring ring-one"></div>
+        <div class="orbit-ring ring-two"></div>
+        <div class="telemetry-stack" aria-label="Example health telemetry">
+            <article class="signal-card signal-heart" tabindex="0" role="button" aria-expanded="false">
+                <div class="signal-card-top"><span class="signal-status"></span><span>HEART RATE</span><span class="signal-time">NOW</span></div>
+                <div class="signal-value">72 <small>BPM</small></div>
+                <div class="signal-wave wave-heart" aria-hidden="true"><span></span></div>
+                <div class="signal-caption">Resting heart rate <strong>Normal rhythm</strong></div>
+                <div class="signal-detail">A steady resting rate can be a useful baseline for follow-up.</div>
+            </article>
+            <article class="signal-card signal-ecg" tabindex="0" role="button" aria-expanded="false">
+                <div class="signal-card-top"><span class="signal-status"></span><span>ECG TRACE</span><span class="signal-time">LIVE</span></div>
+                <div class="signal-value">98 <small>%</small></div>
+                <div class="signal-wave wave-ecg" aria-hidden="true"><span></span></div>
+                <div class="signal-caption">Signal quality <strong>Clear reading</strong></div>
+                <div class="signal-detail">ECG patterns help clinicians review the heart's electrical activity.</div>
+            </article>
+            <article class="signal-card signal-pressure" tabindex="0" role="button" aria-expanded="false">
+                <div class="signal-card-top"><span class="signal-status"></span><span>BLOOD PRESSURE</span><span class="signal-time">REST</span></div>
+                <div class="signal-value">120 <small>/ 80</small></div>
+                <div class="signal-wave wave-pressure" aria-hidden="true"><span></span></div>
+                <div class="signal-caption">Systolic / diastolic <strong>Within range</strong></div>
+                <div class="signal-detail">Blood pressure shows the force moving through the arteries at rest.</div>
+            </article>
+        </div>
+        <div class="ecg-line"><span></span></div>
+    </div>
+</section>
+<section class="landing-intro">
+    <div><div class="eyebrow">The essentials, in one place</div><h2>Make every patient conversation more informed.</h2></div>
+    <p>Heart health is shaped by many signals. CardioCare keeps the important measurements together so clinicians can spend less time searching and more time listening.</p>
+</section>
+<section class="metrics-section" id="metrics">
+    <div class="eyebrow">What we look at</div>
+    <h2>Thirteen signals, one clearer picture.</h2>
+    <div class="metric-grid">
+        <article class="metric-card"><strong>Age</strong><span>Age changes baseline cardiovascular risk.</span></article>
+        <article class="metric-card"><strong>Sex</strong><span>Helps account for population-level risk patterns.</span></article>
+        <article class="metric-card"><strong>Chest pain</strong><span>Shows the type of discomfort being reported.</span></article>
+        <article class="metric-card"><strong>Blood pressure</strong><span>Indicates pressure placed on artery walls at rest.</span></article>
+        <article class="metric-card"><strong>Cholesterol</strong><span>Reflects a blood fat linked to artery health.</span></article>
+        <article class="metric-card"><strong>Fasting sugar</strong><span>Flags elevated glucose, a cardiovascular risk factor.</span></article>
+        <article class="metric-card"><strong>Resting ECG</strong><span>Highlights electrical patterns in the heart.</span></article>
+        <article class="metric-card"><strong>Maximum heart rate</strong><span>Shows how the heart responds during exertion.</span></article>
+        <article class="metric-card"><strong>Exercise angina</strong><span>Records chest pain triggered by physical effort.</span></article>
+        <article class="metric-card"><strong>ST depression</strong><span>Measures exercise-related ECG changes.</span></article>
+        <article class="metric-card"><strong>ST slope</strong><span>Describes the direction of the exercise ECG change.</span></article>
+        <article class="metric-card"><strong>Major vessels</strong><span>Counts vessels visible during fluoroscopy.</span></article>
+        <article class="metric-card"><strong>Thalassemia</strong><span>Captures the recorded blood-flow test result.</span></article>
+    </div>
+</section>
+<section class="process-section" id="how-it-works">
+    <div class="eyebrow">How CardioCare works</div>
+    <h2>From measurements to a clearer conversation.</h2>
+    <div class="landing-cards">
+        <article class="landing-card"><span class="card-number">01</span><h3>See the full picture</h3><p>Keep blood pressure, cholesterol, heart rate, symptoms, and notes together in one readable record.</p></article>
+        <article class="landing-card"><span class="card-number">02</span><h3>Spot patterns sooner</h3><p>Use the model-assisted result as a starting point for a more focused clinical conversation.</p></article>
+        <article class="landing-card"><span class="card-number">03</span><h3>Stay ready for follow-up</h3><p>Return to named patient records quickly and keep a clear history of what was observed.</p></article>
+    </div>
+</section>
+<section class="landing-disclaimer"><strong>A considered tool, not a diagnosis.</strong><span>Predictions are informational and should always be interpreted by a qualified healthcare professional.</span></section>
+{% endblock %}

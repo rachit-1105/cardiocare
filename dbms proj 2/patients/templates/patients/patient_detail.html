@@ -1,0 +1,18 @@
+{% extends "patients/base.html" %}
+{% block title %}{{ patient.name }} · CardioCare{% endblock %}
+{% block content %}
+<div class="detail-layout">
+    <div class="detail-header"><div><div class="eyebrow">Patient record</div><h1>{{ patient.name }}</h1><p>Record #{{ patient.id }} · Added {{ patient.created_at|date:'M d, Y · H:i' }}</p></div><a class="button button-muted" href="{% url 'patient_list' %}">← Dashboard</a></div>
+    <section class="panel" style="padding:22px">
+        <div class="detail-grid">
+            <div class="detail-item"><span>Age</span><strong>{{ patient.age }} years</strong></div><div class="detail-item"><span>Sex</span><strong>{{ patient.sex_label }}</strong></div><div class="detail-item"><span>Chest pain type</span><strong>{{ patient.cp_label }}</strong></div>
+            <div class="detail-item"><span>Resting blood pressure</span><strong>{{ patient.trestbps }} mmHg</strong></div><div class="detail-item"><span>Serum cholesterol</span><strong>{{ patient.chol }} mg/dL</strong></div><div class="detail-item"><span>Fasting blood sugar</span><strong>{{ patient.fbs_label }}</strong></div>
+            <div class="detail-item"><span>Resting ECG</span><strong>{{ patient.restecg_label }}</strong></div><div class="detail-item"><span>Maximum heart rate</span><strong>{{ patient.thalach }} bpm</strong></div><div class="detail-item"><span>Exercise-induced angina</span><strong>{{ patient.exang_label }}</strong></div>
+            <div class="detail-item"><span>ST depression (oldpeak)</span><strong>{{ patient.oldpeak }}</strong></div><div class="detail-item"><span>ST segment slope</span><strong>{{ patient.slope_label }}</strong></div><div class="detail-item"><span>Major vessels visible</span><strong>{{ patient.ca_label }}</strong></div><div class="detail-item"><span>Thalassemia</span><strong>{{ patient.thal_label }}</strong></div>
+        </div>
+        <div class="detail-result"><div><strong>Model prediction</strong><p>Based on the submitted clinical measurements</p></div><span class="prediction {% if patient.prediction %}high{% else %}low{% endif %}">{% if patient.prediction %}Elevated risk{% else %}Lower risk{% endif %}</span></div>
+        {% if patient.remark %}<div class="remark"><strong>Clinical note:</strong> {{ patient.remark }}</div>{% endif %}
+        <div class="form-actions"><form method="post" action="{% url 'delete_patient' patient.id %}">{% csrf_token %}<button class="danger" type="submit" onclick="return confirm('Delete this patient?');">Delete record</button></form></div>
+    </section>
+</div>
+{% endblock %}

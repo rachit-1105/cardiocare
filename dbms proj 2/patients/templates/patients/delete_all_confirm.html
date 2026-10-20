@@ -1,0 +1,5 @@
+{% extends "patients/base.html" %}
+{% block title %}Delete all records · CardioCare{% endblock %}
+{% block content %}
+<section class="panel confirmation"><div class="warning-icon">!</div><div class="eyebrow">Irreversible action</div><h1>Delete all patients?</h1><p>Every patient record will be permanently removed. This cannot be undone.</p><div class="form-actions" style="justify-content:center"><a class="button button-muted" href="{% url 'patient_list' %}">Cancel</a><form method="post">{% csrf_token %}<button class="danger" type="submit">Delete all records</button></form></div></section>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% extends "patients/base.html" %}
+{% block title %}Dashboard · CardioCare{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <div class="eyebrow">Clinical dashboard</div>
+        <h1>Patient overview</h1>
+        <p>Review records and model-assisted heart health predictions in one place.</p>
+    </div>
+    <a class="button button-primary" href="{% url 'add_patient' %}">+ Add new patient</a>
+</section>
+<section class="stats">
+    <div class="stat-card"><div class="stat-icon">♙</div><div><span class="stat-label">Total patients</span><strong class="stat-value">{{ count }}</strong></div></div>
+    <div class="stat-card"><div class="stat-icon">♥</div><div><span class="stat-label">Records tracked</span><strong class="stat-value">{{ count }}</strong></div></div>
+    <div class="stat-card"><div class="stat-icon">◷</div><div><span class="stat-label">Latest activity</span><strong class="stat-value">{% if patients %}Today{% else %}—{% endif %}</strong></div></div>
+</section>
+<section class="panel">
+    <div class="panel-heading">
+        <h2>Recent patient records</h2>
+        {% if patients %}
+        <form method="post" action="{% url 'delete_all_patients' %}">
+            {% csrf_token %}
+            <button class="text-link delete" type="submit" onclick="return confirm('Are you sure? This will delete ALL patients!');">Delete all records</button>
+        </form>
+        {% endif %}
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>Patient</th><th>Age</th><th>Vitals</th><th>Cholesterol</th><th>Prediction</th><th>Added</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for p in patients %}
+                <tr>
+                    <td><span class="patient-name">{{ p.name }}</span><br><span class="patient-id">Record #{{ p.id }}</span><br><small>{{ p.remark|default:"No remark" }}</small></td>
+                    <td>{{ p.age }} yrs</td>
+                    <td>{{ p.trestbps }} mmHg</td>
+                    <td>{{ p.chol }} mg/dL</td>
+                    <td><span class="prediction {% if p.prediction %}high{% else %}low{% endif %}">{% if p.prediction %}Elevated risk{% else %}Lower risk{% endif %}</span></td>
+                    <td>{{ p.created_at|date:'M d, Y' }}</td>
+                    <td><div class="actions"><a class="text-link" href="{% url 'patient_detail' p.id %}">View</a><form method="post" action="{% url 'delete_patient' p.id %}">{% csrf_token %}<button class="text-link delete" type="submit" onclick="return confirm('Delete this patient?');">Delete</button></form></div></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="empty">No patient records yet. Add your first patient to get started.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
