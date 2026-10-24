@@ -66,9 +66,10 @@ Set-Location "dbms proj 2"
 python manage.py load_demo_patients
 ```
 
-The command imports 20 repeatable demo records from the bundled
-`heart_disease_dataset.csv` file. Running it again updates those records instead
-of creating duplicates. Use `--count 50` to load more sample rows.
+The command imports 20 repeatable fictional demo records with human-style names
+and distinct dates from the bundled `heart_disease_dataset.csv` file. Running it
+again updates those records instead of creating duplicates. Use `--count 50` to
+load more sample rows.
 
 ## Configuration
 

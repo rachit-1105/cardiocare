@@ -1,14 +1,40 @@
 import csv
 from pathlib import Path
+from datetime import timedelta
 
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
+from django.utils import timezone
 
 from patients.models import Patient
 
 
+DEMO_NAMES = [
+    'Aarav Mehta',
+    'Ananya Iyer',
+    'Arjun Kapoor',
+    'Diya Nair',
+    'Ishaan Verma',
+    'Kavya Shah',
+    'Meera Reddy',
+    'Neel Malhotra',
+    'Nisha Patel',
+    'Rohan Desai',
+    'Saanvi Rao',
+    'Kabir Joshi',
+    'Tara Menon',
+    'Vikram Singh',
+    'Aditi Bansal',
+    'Dev Khanna',
+    'Ira Sethi',
+    'Manav Arora',
+    'Pooja Kulkarni',
+    'Rahul Sen',
+]
+
+
 class Command(BaseCommand):
-    help = 'Load repeatable demo patient records from the bundled dataset.'
+    help = 'Load repeatable fictional demo patient records from the bundled dataset.'
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -34,11 +60,15 @@ class Command(BaseCommand):
         if not rows:
             raise CommandError('The dataset does not contain any rows.')
 
+        # Remove labels from the previous version of this loader, if present.
+        Patient.objects.filter(name__startswith='Demo Patient ').delete()
+
         created = 0
         updated = 0
         for index, row in enumerate(rows, start=1):
+            name = DEMO_NAMES[(index - 1) % len(DEMO_NAMES)]
             patient, was_created = Patient.objects.update_or_create(
-                name=f'Demo Patient {index:02d}',
+                name=name,
                 defaults={
                     'age': row['age'],
                     'sex': row['sex'],
@@ -54,9 +84,11 @@ class Command(BaseCommand):
                     'ca': row['ca'],
                     'thal': row['thal'],
                     'prediction': row['target_binary'],
-                    'remark': 'Demo record imported from the bundled heart-disease dataset.',
+                    'remark': 'Fictional demo record imported from the bundled heart-disease dataset.',
                 },
             )
+            patient.created_at = timezone.now() - timedelta(days=(len(rows) - index) * 7)
+            patient.save(update_fields=['created_at'])
             if was_created:
                 created += 1
             else:
