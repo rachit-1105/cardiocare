@@ -59,6 +59,17 @@ Open <http://127.0.0.1:8000/>.
 
 The patient dashboard is available at `/dashboard/`, and new records can be added at `/add/`.
 
+To restore the sample dashboard records after creating a fresh database:
+
+```powershell
+Set-Location "dbms proj 2"
+python manage.py load_demo_patients
+```
+
+The command imports 20 repeatable demo records from the bundled
+`heart_disease_dataset.csv` file. Running it again updates those records instead
+of creating duplicates. Use `--count 50` to load more sample rows.
+
 ## Configuration
 
 For local development, set the environment variables from `.env.example`. Never commit a real secret key or production credentials. The included SQLite database is intentionally ignored; migrations create a clean local database.
