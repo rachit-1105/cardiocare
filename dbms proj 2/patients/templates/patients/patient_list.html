@@ -24,7 +24,7 @@
         </form>
         {% endif %}
     </div>
-    <div class="table-wrap">
+    <div class="table-wrap desktop-table">
         <table>
             <thead><tr><th>Patient</th><th>Age</th><th>Vitals</th><th>Cholesterol</th><th>Prediction</th><th>Added</th><th>Actions</th></tr></thead>
             <tbody>
@@ -43,6 +43,55 @@
                 {% endfor %}
             </tbody>
         </table>
+    </div>
+
+    <!-- Mobile Card View for Smart Phone Browsers -->
+    <div class="mobile-card-list">
+        {% for p in patients %}
+        <article class="mobile-patient-card">
+            <div class="mpc-top">
+                <div class="mpc-title-block">
+                    <h3 class="mpc-name">{{ p.name }}</h3>
+                    <span class="mpc-id">Record #{{ p.id }} · {{ p.created_at|date:'M d, Y' }}</span>
+                </div>
+                <span class="prediction {% if p.prediction %}high{% else %}low{% endif %}">
+                    {% if p.prediction %}Elevated risk{% else %}Lower risk{% endif %}
+                </span>
+            </div>
+            
+            <div class="mpc-vitals-row">
+                <div class="mpc-vital-chip">
+                    <span class="mpc-vital-label">Age</span>
+                    <strong>{{ p.age }} yrs</strong>
+                </div>
+                <div class="mpc-vital-chip">
+                    <span class="mpc-vital-label">Resting BP</span>
+                    <strong>{{ p.trestbps }} <small>mmHg</small></strong>
+                </div>
+                <div class="mpc-vital-chip">
+                    <span class="mpc-vital-label">Cholesterol</span>
+                    <strong>{{ p.chol }} <small>mg/dL</small></strong>
+                </div>
+            </div>
+
+            {% if p.remark %}
+            <p class="mpc-remark">"{{ p.remark }}"</p>
+            {% endif %}
+
+            <div class="mpc-footer-actions">
+                <a class="button button-muted mpc-view-btn" href="{% url 'patient_detail' p.id %}">View clinical report →</a>
+                <form method="post" action="{% url 'delete_patient' p.id %}">
+                    {% csrf_token %}
+                    <button class="text-link delete mpc-del-btn" type="submit" onclick="return confirm('Delete this patient?');">Delete</button>
+                </form>
+            </div>
+        </article>
+        {% empty %}
+        <div class="empty-state-box">
+            <p>No patient records yet. Add your first patient to get started.</p>
+            <a class="button button-primary" href="{% url 'add_patient' %}" style="display:inline-block; margin-top:12px;">+ Add patient</a>
+        </div>
+        {% endfor %}
     </div>
 </section>
 {% endblock %}
